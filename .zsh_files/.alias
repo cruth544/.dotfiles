@@ -1,0 +1,88 @@
+# ====================
+# Aliases
+# ====================
+
+alias bprofile='vim ~/.dotfiles/.zsh_files'
+alias dotfiles='cd ~/.dotfiles'
+alias vimrc='vim ~/.dotfiles/.vim/.vimrc'
+alias vim="stty stop '' -ixoff ; vim" # disable terminal ctrl + key commands
+alias karabiner='cd ~/Library/Application\ Support/Karabiner'
+alias inspect='nodemon --inspect'
+
+# ================
+# Application Aliases
+# ================
+
+alias py='python'
+
+# Sublime should be symlinked. Otherwise use one of these
+alias subl='open -a "Sublime Text"'
+alias int='open -a "IntelliJ IDEA"'
+alias chrome='open -a "Google Chrome"'
+
+#alias whalesay='docker run docker/whalesay cowsay $@'
+## 'ls' lists information about files.
+# By default, show slashes for directories.
+alias ls='ls -F'
+alias lsa='ls -a'
+alias lsh='ls -lh'
+
+# Enhanced ls, grouping directories and using colors.
+# alias lf='ls --color -h --group-directories-first -F'
+
+# Long list format including hidden files and file information.
+alias ll='ls -lah'
+#--color -h --group-directories-first -Fla
+
+# List ACLs (finer-grained permissions that can be inherited).
+# ACLs are a necessary part of OSX fs since 10.6; see
+# - ACLs on OSX: https://goo.gl/PhkcA2
+# - OSX chmod manpage: https://goo.gl/vJqgZ9
+#
+# Note: The default ls on 10.7+ OSX is the GNU coreutils version at:
+# /usr/local/opt/coreutils/libexec/gnubin/ls; in order to see the
+# ACL permissions, we must use the BSD version available at: /bin/ls
+alias lacl='/bin/ls -GFlae'
+
+# alias cd='cd $@; ls;'
+# Go back one directory
+alias b='cd ..'
+
+#
+
+# History lists your previously entered commands
+alias h='history'
+
+# If we make a change to our bash profile we need to reload it
+alias reload="source ~/.zshrc"
+
+# Execute verbosely
+alias cp='cp -rv'
+alias mv='mv -v'
+alias rm='rm -v'
+alias mkdir='mkdir -pv'
+
+alias gitignore='cp ~/.dotfiles/.gitignore_global ./.gitignore;'
+alias gitprune-merged="git branch --no-color --merged > /tmp/merged-branches && find /tmp/merged-branches | xargs sed -i '' 's/^\*.*$//g' && $EDITOR /tmp/merged-branches && xargs git branch -d < /tmp/merged-branches"
+# alias gitprune-deleted-remote='git fetch --prune && git branch -r --no-color | awk '"'"'{print $1}'"'"' | egrep -o "/.+" | sed "s/\///" | xargs -n 1 echo | xargs -n 1 -I {} sh -c "echo s,{},,;" >> /tmp/sed-branch-commands && echo "/^[[:space:]]*$/d" >> /tmp/sed-branch-commands && git branch --no-color | sed "s/\*//" | awk '"'"'{print $1}'"'"' >> /tmp/delete-branches && sed -i "" -f /tmp/sed-branch-commands /tmp/delete-branches && vim /tmp/delete-branches && xargs git branch -d </tmp/delete-branches; rm /tmp/delete-branches; rm /tmp/sed-branch-commands'
+
+# =================
+# Change System Settings
+# =================
+
+# Hide/show all desktop icons (useful when presenting)
+alias hide_desktop="defaults write com.apple.finder CreateDesktop -bool false && killall Finder"
+alias show_desktop="defaults write com.apple.finder CreateDesktop -bool true && killall Finder"
+
+# Hide/show hidden files in Finder
+alias hideFiles="defaults write com.apple.finder AppleShowAllFiles FALSE && killall Finder"
+alias showFiles="defaults write com.apple.finder AppleShowAllFiles TRUE && killall Finder"
+
+# =================
+# Fun
+# =================
+
+alias starwars='telnet towel.blinkenlights.nl'
+alias specs='archey'
+alias dunnet='emacs -batch -l dunnet'
+
